@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrinho 2026 - Conhecimento e Sustentabilidade</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#eef7ea;
+    color:#333;
+}
+
+header{
+    background:linear-gradient(135deg,#2e7d32,#66bb6a);
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+header h1{
+    font-size:3rem;
+}
+
+nav{
+    background:#1b5e20;
+    padding:15px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+section{
+    padding:40px 10%;
+}
+
+h2{
+    color:#2e7d32;
+    margin-bottom:15px;
+}
+
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.galeria img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+.quiz{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+button{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    margin-top:15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1b5e20;
+}
+
+#resultado{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+footer{
+    background:#1b5e20;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 AGRINHO 2026</h1>
+    <p>Educação, Sustentabilidade e Conexão entre Campo e Cidade</p>
+</header>
+
+<nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#imagens">Imagens</a>
+    <a href="#quiz">Quiz</a>
+</nav>
+
+<section id="sobre">
+    <div class="card">
+        <h2>O que é o Agrinho?</h2>
+        <p>
+            O Agrinho é um programa educacional que incentiva a cidadania,
+            a preservação ambiental e a valorização do campo.
+            Ele mostra como a agricultura sustentável contribui para uma vida melhor.
+        </p>
+    </div>
+</section>
+
+<section id="imagens">
+    <h2>📸 Imagens do Campo</h2>
+
+    <div class="galeria">
+        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800" alt="Plantação">
+        
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" alt="Natureza">
+        
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800" alt="Agricultura">
+    </div>
+</section>
+
+<section id="quiz">
+    <h2>❓ Perguntas e Respostas</h2>
+
+    <div class="quiz">
+        <p><strong>1. Qual é o principal objetivo do Agrinho?</strong></p>
+        <input type="radio" name="q1" value="a"> Incentivar a cidadania e a sustentabilidade<br>
+        <input type="radio" name="q1" value="b"> Ensinar esportes<br>
+        <input type="radio" name="q1" value="c"> Vender produtos<br>
+
+        <br><br>
+
+        <p><strong>2. O que significa agricultura sustentável?</strong></p>
+        <input type="radio" name="q2" value="a"> Produzir sem cuidar da natureza<br>
+        <input type="radio" name="q2" value="b"> Produzir preservando os recursos naturais<br>
+        <input type="radio" name="q2" value="c"> Produzir apenas em cidades<br>
+
+        <br><br>
+
+        <p><strong>3. Quem produz os alimentos que chegam às cidades?</strong></p>
+        <input type="radio" name="q3" value="a"> Agricultores<br>
+        <input type="radio" name="q3" value="b"> Motoristas<br>
+        <input type="radio" name="q3" value="c"> Professores<br>
+
+        <br>
+
+        <button onclick="corrigir()">Ver Resultado</button>
+
+        <p id="resultado"></p>
+    </div>
+</section>
+
+<footer>
+    <p>🌿 Projeto Agrinho 2026 - Agro Forte e Sustentável</p>
+</footer>
+
+<script>
+function corrigir(){
+    let pontos = 0;
+
+    if(document.querySelector('input[name="q1"]:checked')?.value === "a"){
+        pontos++;
+    }
+
+    if(document.querySelector('input[name="q2"]:checked')?.value === "b"){
+        pontos++;
+    }
+
+    if(document.querySelector('input[name="q3"]:checked')?.value === "a"){
+        pontos++;
+    }
+
+    document.getElementById("resultado").innerHTML =
+        "Você acertou " + pontos + " de 3 perguntas! 🎉";
+}
+</script>
+
+</body>
+</html>
